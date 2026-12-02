@@ -3,7 +3,7 @@
 - **Estado:** borrador
 - **Identificador:** S020
 - **Responsable de aprobarla:** LeoSanta15
-- **Versión objetivo:** por decidir (no cambia ningún número; añade un `UserWarning`; ver pregunta 4)
+- **Versión objetivo:** 0.16.3 (no cambia ningún número; añade un `UserWarning`; se publica como parche por decisión de la persona responsable, como la 0.16.1 y la 0.16.2; la recomendación era 0.17.0)
 
 ## Problema
 
@@ -96,4 +96,4 @@ propia biblioteca que usan muestras pequeñas (se revisan en la Fase 1: ejemplos
 1. [NECESITA ACLARACIÓN: ¿Qué umbral de observaciones? **Recomendación:** 30 (con él el intervalo de Ppk mide algo más de la mitad del índice; por debajo de 20 mide más del 67 %). Alternativas: 25 (más permisivo), 50 (el intervalo mide ≈ 0,42 del índice) y 100 (la recomendación habitual para estimar capacidad; avisaría casi siempre).]
 2. [NECESITA ACLARACIÓN: ¿El aviso también en `capability_boxcox` y `capability_nonnormal`, o solo en `capability_analysis`? **Recomendación:** en las tres, porque la imprecisión es la misma y el aviso es un mensaje corto; `sixpack` y `capability_analysis_summary` lo heredan.]
 3. [NECESITA ACLARACIÓN: ¿El mensaje incluye el ancho relativo del intervalo de Ppk (por ejemplo «el intervalo de Ppk mide ≈ 0,98 veces el propio índice»), o solo el n y el umbral? **Recomendación:** solo el n y el umbral más una frase sobre la imprecisión; incluir el ancho exige calcularlo siempre y duplica lo que ya muestra el intervalo.]
-4. [NECESITA ACLARACIÓN: ¿Versión menor (0.17.0) o parche (0.16.3)? **Recomendación:** menor, porque cambia el comportamiento visible (un aviso nuevo) y la regla de `CLAUDE.md` dice que lo que cambia resultados o comportamiento sube la menor; si prefieres parche como en las 0.16.1 y 0.16.2, queda anotado igual.]
+4. **Versión (decidida):** 0.16.3 (parche), por decisión de la persona responsable, aunque añade un aviso visible; la recomendación era la versión menor 0.17.0 (regla de `CLAUDE.md`). Se avisa igualmente en el CHANGELOG. Alternativa descartada: 0.17.0.
