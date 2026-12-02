@@ -8,14 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pccpy VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-22 16:59+0000\n"
+"POT-Creation-Date: 2026-12-02 18:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid ""
 "\n"
@@ -1704,6 +1704,11 @@ msgstr ""
 msgid "Capacidad con intervalos de Pp y Ppk por bootstrap, sin suponer normalidad"
 msgstr ""
 
+msgid ""
+"Capacidad con pocas observaciones: aviso si y solo si n < 30 y ancho del "
+"intervalo de Ppk contra la fórmula de Bissell"
+msgstr ""
+
 msgid "Capacidad del proceso — datos Poisson"
 msgstr ""
 
@@ -1815,6 +1820,13 @@ msgid ""
 msgstr ""
 
 msgid "Con individuales, within_method debe ser 'mr', 'median_mr' o 'mssd'."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Con n = {n} observaciones los índices de capacidad son muy imprecisos (se"
+" recomiendan al menos {minimo}); interprete Cp, Cpk, Pp y Ppk, y sus "
+"intervalos, con cautela."
 msgstr ""
 
 #, python-brace-format

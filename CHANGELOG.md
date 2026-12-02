@@ -1,5 +1,19 @@
 # Registro de cambios
 
+## [Sin publicar] - Aviso de pocas observaciones en el análisis de capacidad
+
+Especificación `docs/specs/020-aviso-n-pequeno-capacidad`. Se publicará como parche (0.16.3) por decisión de la persona responsable. No cambia ningún valor numérico.
+
+### Cambios que alteran resultados
+- Ninguno numérico. **Aparece un `UserWarning` nuevo** en `capability_analysis`, `capability_nonnormal` y `capability_analysis_summary` (y, por tanto, en `capability_boxcox` y `capability_sixpack`) cuando hay **menos de 30 observaciones finitas** y algún límite de especificación: los índices se calculan igual, pero son muy imprecisos (con datos normales, el intervalo de Ppk mide en mediana 0,98 veces el propio índice con n = 10, 0,55 con n = 30 y 0,21 con n = 200; su cobertura es correcta, ≈ 0,95). Quien trabaje con `warnings.simplefilter("error")` recibirá una excepción con n < 30; se silencia con `warnings.filterwarnings("ignore", message=".*imprecis")` (vale en español y en inglés). El umbral de 30 es una convención práctica, no de una norma.
+
+### Añadido
+- Una comprobación más en la validación (72 en total): `capacidad-n-pequeno` (el aviso sale si y solo si n < 30; el ancho del intervalo de Ppk contra la fórmula de Bissell).
+
+### Documentación
+- Notas en los docstrings de las tres funciones, en la guía de índices de capacidad y en el README (es/en).
+- El aviso de variación cero de `capability_analysis` ya salía dos veces antes de este cambio (`_indices` se llama para la sigma dentro y la general); sigue igual (fuera de alcance).
+
 ## [Sin publicar] - Cobertura de los intervalos bootstrap y falsas alarmas en la Fase II
 
 Solo documentación y un script de medición; no cambia resultados. Surgió de la tercera auditoría (sobre la 0.16.2); las dos cifras de la auditoría se midieron de nuevo y salieron distintas (ver abajo).
