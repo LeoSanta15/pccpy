@@ -12,11 +12,11 @@ deben fallar por el motivo esperado.
 
 ## Fase 1 — Implementación
 
-- [ ] S020-RF-01: `_avisar_n_pequeno` y su llamada en `capability_analysis`.
-- [ ] S020-RF-02: comprobar que ningún resultado cambia.
-- [ ] S020-RF-03: casos sin aviso y sin duplicados.
-- [ ] S020-RF-04: el aviso en las demás funciones.
-- [ ] Revisar tests, ejemplos y documentación que usan muestras pequeñas (silenciar el aviso solo donde la muestra pequeña sea deliberada).
+- [x] S020-RF-01: `_avisar_n_pequeno` y su llamada en `capability_analysis`.
+- [x] S020-RF-02: comprobar que ningún resultado cambia.
+- [x] S020-RF-03: casos sin aviso y sin duplicados.
+- [x] S020-RF-04: el aviso en las demás funciones.
+- [x] Revisar tests, ejemplos y documentación que usan muestras pequeñas (silenciar el aviso solo donde la muestra pequeña sea deliberada).
 
 ## Fase 2 — Verificación y cierre
 
