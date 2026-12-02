@@ -15,7 +15,7 @@ usuario (docstrings, errores, salidas) está **en español**.
 ## Estado actual (verificado el 2026-12-02; ver el CHANGELOG para lo no publicado)
 
 - Versión **0.16.3** (`pyproject.toml` y `src/pccpy/__init__.py`; ver R-05).
-- **4 658 pruebas** pasando, **97 %** de cobertura global, Python `>=3.9`; `run_validation()` da 72 comprobaciones.
+- **4 733 pruebas** pasando (medido en local con los extras instalados; el CI de GitHub no se ejecutó en esta versión), **97 %** de cobertura global (medida en la 0.16.2; no se volvió a medir), Python `>=3.9`; `run_validation()` da 72 comprobaciones.
 - Repo: `LeoSanta15/pccpy`. Publicado en PyPI vía Trusted Publisher (OIDC).
 - CI: `.github/workflows/tests.yml` (tests 3.9–3.14, `versiones-minimas` = numpy 1.22 / scipy 1.9 /
   pandas 1.4 / matplotlib 3.5 en Python 3.9, calidad = ruff + mypy + catálogos + especificaciones,
