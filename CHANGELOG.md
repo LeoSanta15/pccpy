@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## [Sin publicar] - Corrección de una cifra de la EV del Gage R&R Xbar-R
+
+Solo documentación; no cambia resultados.
+
+### Documentación
+- **Salto de la EV del Gage R&R Xbar-R entre 15 y 16 combinaciones parte×operador:** la 0.16.2 (README, docstring, especificación 019 y este CHANGELOG) decía «~0,9 %». Medido, el salto de `K1` (`d2*` con 15 combinaciones frente a `d2` con 16) es **1,9 % con 2 ensayos**, 0,9 % con 3, 0,6 % con 4 y 0,5 % con 5. El comportamiento no cambia: solo las cifras documentadas. La persona responsable mantuvo la regla (`d2` con más de 15 combinaciones) con la cifra corregida. La corrección surgió de la tercera auditoría (sobre la 0.16.2).
+
 ## [Sin publicar] - Documentación de la curva OC por atributos
 
 Solo documentación (docstrings, guía de muestreo y README en español e inglés); no cambia resultados.
@@ -14,7 +21,7 @@ Especificación `docs/specs/019-kappa-unilateral-y-ev-xbar-r`, a partir de la se
 ### Cambios que alteran resultados
 - **P-valor del kappa de Cohen unilateral** (H₁: κ > 0): `kappa_within` y `kappa_vs_reference` pasan a `norm.sf(κ/SE₀)` con el error estándar de Fleiss, Cohen y Everitt. Con `κ > 0` el p-valor se reduce a la mitad (p. ej. 3 operadores, 60 piezas: κ = 0,700, `p` 5,05·10⁻⁸ → 2,53·10⁻⁸); con `κ < 0` sale `> 0,5`. El valor de κ no cambia. Con marginales 85/15 y n = 100 la prueba z unilateral rechaza el 6,75 % al 5 % (con 50/50, 4,7 %): es un límite de la aproximación normal.
 - **Kappa con una sola categoría** (`pₑ = 1`, p. ej. un operador que siempre dice «bueno» frente a una referencia siempre «bueno»): κ y p pasan de `1,0` y `0,0` a `nan`; el acuerdo sigue en 100 %. Igual para el kappa de Fleiss.
-- **Gage R&R por Xbar-R, con más de 15 combinaciones parte×operador:** la repetibilidad (EV) usa `K1 = 1/d2(r)` en lugar de `1/d2*(r, p·o)`: la EV sube ≈ 0,5–1 % (10 partes × 3 operadores: `K1` 0,8779 → 0,8862 con 2 ensayos y 0,5881 → 0,5908 con 3) y el AV baja algo; con 15 o menos no cambia. Hay un salto de ~0,9 % entre 15 y 16 combinaciones. `K2`, `K3` y el ANOVA no cambian.
+- **Gage R&R por Xbar-R, con más de 15 combinaciones parte×operador:** la repetibilidad (EV) usa `K1 = 1/d2(r)` en lugar de `1/d2*(r, p·o)`: la EV sube ≈ 0,5–1 % (10 partes × 3 operadores: `K1` 0,8779 → 0,8862 con 2 ensayos y 0,5881 → 0,5908 con 3) y el AV baja algo; con 15 o menos no cambia. Hay un salto en la EV entre 15 y 16 combinaciones: 1,9 % con 2 ensayos, 0,9 % con 3 y 0,5 % con 5 (esta entrada decía «~0,9 %», cifra que solo vale para 3 ensayos; corregida). `K2`, `K3` y el ANOVA no cambian.
 
 ### Añadido
 - Dos comprobaciones más en la validación (71 en total): `kappa-unilateral` (p-valor contra `norm.sf` con el error estándar escrito aparte, y κ indefinido con una categoría) y `k1-xbar-r` (EV con `d2(r)` por integración numérica y `d2*` con 15 combinaciones).
