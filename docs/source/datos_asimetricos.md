@@ -80,6 +80,20 @@ pp.bootstrap_ci(x, np.var, vectorized=True, seed=1)   # cualquier otro estadíst
 Cobertura nominal 95 %. Para la media el intervalo t ya aguanta bien; el bootstrap aporta sobre todo en la desviación
 estándar y en los índices de capacidad.
 
+**Con datos muy asimétricos y pocas observaciones, ni el bootstrap llega al 95 %.** Mismo ejercicio con datos
+exponenciales (mucho más asimétricos que la gamma(2)), LSL = −2, USL = 5 (Pp = 1,167 y Ppk = 1,000 reales), 1 000
+simulaciones por celda (error estándar ≈ 0,007; `python scripts/medir_cobertura.py bootstrap --reps 1000`):
+
+| n | Pp clásico | Pp BCa | Ppk clásico | Ppk BCa |
+|---|---|---|---|---|
+| 30 | 71 % | 80 % | 83 % | 78 % |
+| 60 | 68 % | 85 % | 81 % | 83 % |
+| 200 | 70 % | 90 % | 81 % | 90 % |
+
+Con n = 30 el intervalo BCa de Ppk no mejora al clásico (78 % frente a 83 %) y con n = 60 los dos quedan lejos del 95 %. El
+bootstrap ayuda de verdad con 200 observaciones o más; con menos, trata los intervalos como orientativos o transforma los
+datos (sección 2) antes de calcular los índices.
+
 ## 5. Subgrupos pequeños
 
 Con subgrupos de 5 observaciones o menos y datos asimétricos, las medias no se aproximan a la normal y los límites de

@@ -255,6 +255,21 @@ Funciona con `imr_chart`, `xbar_r_chart`, `xbar_s_chart`, `p_chart`, `np_chart`,
 `max_iterations`, `min_points` y `max_excluded` (por defecto no se excluye más del 25 % de los puntos);
 si saltan, el resultado no converge y se avisa. **Excluye puntos solo si has encontrado y corregido su causa especial.**
 
+**Los límites de la Fase I son estimaciones, y con pocos puntos la Fase II da más falsas alarmas que el 0,27 % nominal.**
+Medido con datos normales en una I-MR (prueba 1, panel I; 1 000 Fase I simuladas y 2 000 puntos nuevos cada una; error estándar
+de 0,0002 a 0,0008; `python scripts/medir_cobertura.py fase2 --reps 1000`):
+
+| Puntos en la Fase I | Falsa alarma por punto en la Fase II | Equivale a una señal falsa cada |
+|---|---|---|
+| 25 | 1,27 % | 79 puntos |
+| 50 | 0,71 % | 141 puntos |
+| 100 | 0,51 % | 196 puntos |
+| 300 | 0,36 % | 278 puntos |
+
+(El valor nominal, 0,27 %, es una señal falsa cada 370 puntos.) Parte de la diferencia viene de excluir los puntos con señal:
+los límites quedan algo más estrechos. Con menos de 100 puntos en la Fase I, interpreta las señales de la Fase II con cautela;
+con 300 o más se acercan al valor nominal.
+
 ### Reutilizar una Fase I que ya tienes
 
 Si la Fase I se hizo en otra sesión o en otro programa, no hace falta repetirla:
