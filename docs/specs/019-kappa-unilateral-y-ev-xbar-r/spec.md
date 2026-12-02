@@ -71,7 +71,7 @@ La auditoría que originó la spec 006 había recomendado `d2*` para la EV; la n
 | `κ = 0` | `p = 0,5` (unilateral) |
 | `κ < 0` | `p > 0,5` |
 | Una sola categoría en solo uno de los dos evaluadores | `pₑ < 1`: sin cambios |
-| `p·o = 15` y `p·o = 16` | 15 → `d2*`, 16 → `d2` (la regla del manual; hay un salto de ~0,9 % en la EV, documentado) |
+| `p·o = 15` y `p·o = 16` | 15 → `d2*`, 16 → `d2` (la regla del manual; hay un salto en la EV de 1,9 % con 2 ensayos, 0,9 % con 3 y 0,5 % con 5, documentado) |
 | Gage R&R ANOVA | sin cambios |
 
 ## Resultados existentes que cambian
@@ -92,6 +92,6 @@ Se listan en «Cambios que alteran resultados» del CHANGELOG con el valor anter
 Ninguna. Decididas por la persona responsable (con las recomendaciones de la propuesta):
 
 1. **p-valor del kappa:** unilateral (`P(Z ≥ z)`, H₁: κ > 0). Se anota en «Notas sobre diferencias posibles con Minitab» que no se pudo verificar que Minitab informe `P(vs > 0)`. Alternativa descartada: `alternative="greater"|"two-sided"` (más superficie).
-2. **EV del Xbar-R:** opción C: `d2(r)` con más de 15 combinaciones parte×operador y `d2*(r, p·o)` con 15 o menos (como la nota del manual, recordada). Se documenta el salto de ~0,9 % entre 15 y 16. Alternativas descartadas: siempre `d2` (A; la EV sube hasta 4,6 % con 6 combinaciones) y siempre `d2*` (B; como hoy).
+2. **EV del Xbar-R:** opción C: `d2(r)` con más de 15 combinaciones parte×operador y `d2*(r, p·o)` con 15 o menos (como la nota del manual, recordada). Se documenta el salto entre 15 y 16 (1,9 % con 2 ensayos, 0,9 % con 3 y 0,5 % con 5). **Corrección posterior (2026-12-02):** la cifra con la que se aprobó esta decisión era «~0,9 %», que solo vale para 3 ensayos; con 2 ensayos, el caso más común, es 1,9 %. Con la cifra corregida la persona responsable mantuvo la opción C. Alternativas descartadas: siempre `d2` (A; la EV sube hasta 4,6 % con 6 combinaciones) y siempre `d2*` (B; como hoy).
 3. **Fleiss:** `κ = nan` con `Pe = 1`, igual que Cohen.
 4. **Versión:** decidida como 0.17.0 (menor) y, al preparar la versión, cambiada por la persona responsable a **0.16.2** (parche), como la 0.16.1, aunque cambian los p-valores del kappa y la EV del Xbar-R sin corregir un error de tabla. Se avisa igualmente en «Cambios que alteran resultados» del CHANGELOG. Alternativa descartada: versión menor 0.17.0.

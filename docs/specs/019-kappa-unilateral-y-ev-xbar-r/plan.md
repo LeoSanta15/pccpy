@@ -26,7 +26,7 @@ Comprobaciones nuevas en `run_validation()`: `kappa-unilateral` (p-valor = `norm
 ## Riesgos
 
 - **El signo de la diferencia de EV** que dijo la auditoría («infla») es el contrario del medido (la EV sale menor); la especificación lo corrige con números.
-- **Un salto en la EV** entre 15 y 16 combinaciones (≈ 0,9 %) con la opción C (decidida).
+- **Un salto en la EV** entre 15 y 16 combinaciones (1,9 % con 2 ensayos, 0,9 % con 3 y 0,5 % con 5) con la opción C (decidida; la cifra «≈ 0,9 %» con que se aprobó era solo la de 3 ensayos).
 - **Cambia valores** de kappa y EV: se regeneran los goldens (`kappa_*`, Gage R&R Xbar-R) y se revisan línea a línea.
 
 ## Documentación y traducciones

@@ -415,7 +415,7 @@ def _gage_rr_xbar_r(data: np.ndarray, study_variation: float) -> GageRRResult:
     """Gage R&R por el método Xbar-R (AIAG MSA, 4.ª ed.).
 
     ``EV = R̄ / d2(r)`` con más de 15 combinaciones parte×operador (la ``K1`` tabulada del manual, que supone ``g > 15``)
-    y ``EV = R̄ / d2*(r, p·o)`` con 15 o menos (corrección de muestra pequeña; hay un salto de ~0,9 % entre 15 y 16);
+    y ``EV = R̄ / d2*(r, p·o)`` con 15 o menos (corrección de muestra pequeña; hay un salto en la EV entre 15 y 16: 1,9 % con 2 ensayos, 0,9 % con 3 y 0,5 % con 5);
     ``AV = sqrt((R_operadores / d2*(o, 1))² − EV²/(p·r))`` (K2 del manual) y ``PV = R_partes / d2*(p, 1)`` (K3 del
     manual, sin restar nada). ``d2*`` en :func:`pccpy._constants.d2_star`.
     """
