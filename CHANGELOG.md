@@ -14,6 +14,15 @@ Especificación `docs/specs/020-aviso-n-pequeno-capacidad`. Se publicará como p
 - Notas en los docstrings de las tres funciones, en la guía de índices de capacidad y en el README (es/en).
 - El aviso de variación cero de `capability_analysis` ya salía dos veces antes de este cambio (`_indices` se llama para la sigma dentro y la general); sigue igual (fuera de alcance).
 
+## [Sin publicar] - Cobertura de los intervalos bootstrap y falsas alarmas en la Fase II
+
+Solo documentación y un script de medición; no cambia resultados. Surgió de la tercera auditoría (sobre la 0.16.2); las dos cifras de la auditoría se midieron de nuevo y salieron distintas (ver abajo).
+
+### Documentación
+- **Guía de datos asimétricos y README (es/en):** con datos exponenciales, los intervalos BCa de Pp y Ppk cubren ≈ 80 % y 78 % con n = 30, ≈ 85 % y 83 % con n = 60 y ≈ 90 % con n = 200 (el clásico, ≈ 70–83 %); con n = 30 el BCa de Ppk no mejora al clásico. No llegan al 95 % con pocas observaciones. (La auditoría daba 0,90 para n = 30 y la media; medido, la media cubre 0,928 y el 0,90 aparece en Pp/Ppk con n = 200.)
+- **Inicio rápido y README (es/en), Fase I y Fase II:** con pocos puntos en la Fase I, la Fase II da más falsas alarmas que el 0,27 % nominal (I-MR, prueba 1, datos normales): 1,27 % con 25 puntos, 0,71 % con 50, 0,51 % con 100 y 0,36 % con 300. (La auditoría daba 0,0039 con 100; medido, 0,0051 con `phase_one` y 0,0041 sin excluir puntos.)
+- Nuevo `scripts/medir_cobertura.py` (`bootstrap` y `fase2`) para repetir estas mediciones.
+
 ## [Sin publicar] - Corrección de una cifra de la EV del Gage R&R Xbar-R
 
 Solo documentación; no cambia resultados.

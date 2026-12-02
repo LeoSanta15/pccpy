@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pccpy 0.11.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 22:16+0000\n"
+"POT-Creation-Date: 2026-12-02 16:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Inicio rápido"
 msgstr "Quick start"
@@ -170,6 +170,77 @@ msgstr ""
 "than 25 % of the points are excluded); if they trip, the result does not "
 "converge and a warning is issued. **Exclude points only if you have found"
 " and corrected their special cause.**"
+
+msgid ""
+"**Los límites de la Fase I son estimaciones, y con pocos puntos la Fase "
+"II da más falsas alarmas que el 0,27 % nominal.** Medido con datos "
+"normales en una I-MR (prueba 1, panel I; 1 000 Fase I simuladas y 2 000 "
+"puntos nuevos cada una; error estándar de 0,0002 a 0,0008; `python "
+"scripts/medir_cobertura.py fase2 --reps 1000`):"
+msgstr ""
+"**The Phase I limits are estimates, and with few points Phase II gives "
+"more false alarms than the nominal 0.27 %.** Measured with normal data on"
+" an I-MR (test 1, panel I; 1,000 simulated Phase I studies and 2,000 new "
+"points each; standard error from 0.0002 to 0.0008; `python "
+"scripts/medir_cobertura.py fase2 --reps 1000`):"
+
+msgid "Puntos en la Fase I"
+msgstr "Points in Phase I"
+
+msgid "Falsa alarma por punto en la Fase II"
+msgstr "False alarm per point in Phase II"
+
+msgid "Equivale a una señal falsa cada"
+msgstr "Equivalent to one false signal every"
+
+msgid "25"
+msgstr "25"
+
+msgid "1,27 %"
+msgstr "1.27 %"
+
+msgid "79 puntos"
+msgstr "79 points"
+
+msgid "50"
+msgstr "50"
+
+msgid "0,71 %"
+msgstr "0.71 %"
+
+msgid "141 puntos"
+msgstr "141 points"
+
+msgid "100"
+msgstr "100"
+
+msgid "0,51 %"
+msgstr "0.51 %"
+
+msgid "196 puntos"
+msgstr "196 points"
+
+msgid "300"
+msgstr "300"
+
+msgid "0,36 %"
+msgstr "0.36 %"
+
+msgid "278 puntos"
+msgstr "278 points"
+
+msgid ""
+"(El valor nominal, 0,27 %, es una señal falsa cada 370 puntos.) Parte de "
+"la diferencia viene de excluir los puntos con señal: los límites quedan "
+"algo más estrechos. Con menos de 100 puntos en la Fase I, interpreta las "
+"señales de la Fase II con cautela; con 300 o más se acercan al valor "
+"nominal."
+msgstr ""
+"(The nominal value, 0.27 %, is one false signal every 370 points.) Part "
+"of the difference comes from excluding the points with a signal: the "
+"limits end up somewhat narrower. With fewer than 100 points in Phase I, "
+"interpret the Phase II signals with caution; with 300 or more they "
+"approach the nominal value."
 
 msgid "Reutilizar una Fase I que ya tienes"
 msgstr "Reusing a Phase I you already have"

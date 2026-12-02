@@ -636,6 +636,9 @@ pp.imr_chart(x, mu=100, sigma=2, stages=etapas)
 
 ### Fase I iterativa
 
+> Con pocos puntos, la Fase II da más falsas alarmas que el 0,27 % nominal (I-MR, prueba 1, datos normales: 1,27 % con 25 puntos
+> en la Fase I, 0,51 % con 100 y 0,36 % con 300; `scripts/medir_cobertura.py fase2`). Ver «Fase I y Fase II» del inicio rápido.
+
 `phase_one()` calcula la carta, **excluye los puntos con señal, recalcula los límites y repite** hasta que no
 queda ninguna; `phase2()` aplica esos límites congelados a datos nuevos. Funciona con `imr_chart`,
 `xbar_r_chart`, `xbar_s_chart`, `p_chart`, `np_chart`, `c_chart` y `u_chart`.
@@ -1290,7 +1293,7 @@ pp.bootstrap_ci(datos, sd, vectorized=True, seed=1).ci
 
 Con `pp.bootstrap_summary(datos, seed=1)` obtienes de una vez la media, la mediana y la desviación estándar con su intervalo bootstrap y, como referencia, el intervalo clásico (`t` de Student, chi-cuadrado y estadísticos de orden).
 
-En simulación (gamma(2), n = 60) el intervalo BCa de la desviación estándar cubre ≈ 92 % frente a ≈ 83 % del intervalo chi-cuadrado; para la media el intervalo t ya aguanta bien. Con n < 20 avisa: el bootstrap también pierde cobertura.
+En simulación (gamma(2), n = 60) el intervalo BCa de la desviación estándar cubre ≈ 92 % frente a ≈ 83 % del intervalo chi-cuadrado; para la media el intervalo t ya aguanta bien. Con n < 20 avisa: el bootstrap también pierde cobertura. Con datos muy asimétricos (exponenciales) los intervalos BCa de Pp y Ppk cubren ≈ 80 % y 78 % con n = 30, ≈ 85 % y 83 % con n = 60 y ≈ 90 % con n = 200: ayudan, pero no llegan al 95 % con pocas observaciones (`scripts/medir_cobertura.py bootstrap`; ver la guía de datos asimétricos).
 
 ---
 

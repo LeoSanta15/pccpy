@@ -637,6 +637,9 @@ pp.imr_chart(x, mu=100, sigma=2, stages=stage_labels)
 
 ### Iterative Phase I
 
+> With few points, Phase II gives more false alarms than the nominal 0.27 % (I-MR, test 1, normal data: 1.27 % with 25 points in
+> Phase I, 0.51 % with 100 and 0.36 % with 300; `scripts/medir_cobertura.py fase2`). See «Phase I and Phase II» in the quick start.
+
 `phase_one()` computes the chart, **excludes the points with signals, recomputes the limits and repeats**
 until none is left; `phase2()` applies those frozen limits to new data. It works with `imr_chart`,
 `xbar_r_chart`, `xbar_s_chart`, `p_chart`, `np_chart`, `c_chart` and `u_chart`.
@@ -1291,7 +1294,7 @@ pp.bootstrap_ci(data, sd, vectorized=True, seed=1).ci
 
 With `pp.bootstrap_summary(data, seed=1)` you get the mean, the median and the standard deviation at once with their bootstrap interval and, as a reference, the classic interval (Student's `t`, chi-square and order statistics).
 
-In simulation (gamma(2), n = 60) the BCa interval for the standard deviation covers ≈ 92 % versus ≈ 83 % for the chi-square interval; for the mean the t interval already holds up well. With n < 20 it warns: the bootstrap also loses coverage.
+In simulation (gamma(2), n = 60) the BCa interval for the standard deviation covers ≈ 92 % versus ≈ 83 % for the chi-square interval; for the mean the t interval already holds up well. With n < 20 it warns: the bootstrap also loses coverage. With very skewed data (exponential) the BCa intervals for Pp and Ppk cover ≈ 80 % and 78 % with n = 30, ≈ 85 % and 83 % with n = 60 and ≈ 90 % with n = 200: they help, but do not reach 95 % with few observations (`scripts/medir_cobertura.py bootstrap`; see the skewed-data guide).
 
 ---
 
