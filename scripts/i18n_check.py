@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 from babel.messages.extract import extract_from_dir
-from babel.messages.mofile import write_mo
+from babel.messages.mofile import read_mo, write_mo
 from babel.messages.pofile import read_po
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -50,6 +50,24 @@ def marcadores(texto: str) -> list[str]:
     return sorted(MARCADOR.findall(texto))
 
 
+def mensajes_del_mo(archivo) -> dict:
+    """``{texto: traducción}`` de un ``.mo``, sin la cabecera (lleva la versión de Babel con que se compiló)."""
+    return {m.id: m.string for m in read_mo(archivo) if m.id}
+
+
+def mo_corresponde(catalogo, mo: Path) -> bool:
+    """El ``.mo`` tiene los mismos textos y traducciones que se compilarían desde el ``.po``.
+
+    Se compara el contenido y no los bytes: la cabecera del ``.mo`` lleva ``Generated-By: Babel X.Y.Z``, y comparar bytes
+    fallaba cada vez que cambiaba la versión de Babel instalada aunque los mensajes fueran los mismos.
+    """
+    compilado = io.BytesIO()
+    write_mo(compilado, catalogo)
+    compilado.seek(0)
+    with mo.open("rb") as f:
+        return mensajes_del_mo(compilado) == mensajes_del_mo(f)
+
+
 def revisar_idioma(carpeta: Path, esperados: set[str]) -> list[str]:
     idioma = carpeta.name
     po = carpeta / "LC_MESSAGES" / "pccpy.po"
@@ -73,9 +91,7 @@ def revisar_idioma(carpeta: Path, esperados: set[str]) -> list[str]:
     if not mo.is_file():
         problemas.append(f"[{idioma}] falta {mo.relative_to(RAIZ)} (make i18n-compile)")
     else:
-        compilado = io.BytesIO()
-        write_mo(compilado, catalogo)
-        if compilado.getvalue() != mo.read_bytes():
+        if not mo_corresponde(catalogo, mo):
             problemas.append(f"[{idioma}] el .mo no corresponde al .po (make i18n-compile)")
     return problemas
 
