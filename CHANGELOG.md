@@ -1,41 +1,29 @@
 # Registro de cambios
 
-## [Sin publicar] - Aviso de pocas observaciones en el análisis de capacidad
+## [0.16.3] - 2026-12-02 - Aviso de pocas observaciones en capacidad; correcciones de documentación y del CI
 
-Especificación `docs/specs/020-aviso-n-pequeno-capacidad`. Se publicará como parche (0.16.3) por decisión de la persona responsable. No cambia ningún valor numérico.
+Especificación `docs/specs/020-aviso-n-pequeno-capacidad`. Se publica como parche por decisión de la persona responsable. **No cambia ningún valor numérico**; lo único visible es un `UserWarning` nuevo. Incluye además las correcciones de documentación surgidas de la segunda y la tercera auditoría y el arreglo del CI (al final).
 
 ### Cambios que alteran resultados
 - Ninguno numérico. **Aparece un `UserWarning` nuevo** en `capability_analysis`, `capability_nonnormal` y `capability_analysis_summary` (y, por tanto, en `capability_boxcox` y `capability_sixpack`) cuando hay **menos de 30 observaciones finitas** y algún límite de especificación: los índices se calculan igual, pero son muy imprecisos (con datos normales, el intervalo de Ppk mide en mediana 0,98 veces el propio índice con n = 10, 0,55 con n = 30 y 0,21 con n = 200; su cobertura es correcta, ≈ 0,95). Quien trabaje con `warnings.simplefilter("error")` recibirá una excepción con n < 30; se silencia con `warnings.filterwarnings("ignore", message=".*imprecis")` (vale en español y en inglés). El umbral de 30 es una convención práctica, no de una norma.
 
 ### Añadido
 - Una comprobación más en la validación (72 en total): `capacidad-n-pequeno` (el aviso sale si y solo si n < 30; el ancho del intervalo de Ppk contra la fórmula de Bissell).
+- `scripts/medir_cobertura.py` (`bootstrap` y `fase2`) para repetir las mediciones de cobertura y de falsa alarma que cita la documentación.
 
 ### Documentación
-- Notas en los docstrings de las tres funciones, en la guía de índices de capacidad y en el README (es/en).
-- El aviso de variación cero de `capability_analysis` ya salía dos veces antes de este cambio (`_indices` se llama para la sigma dentro y la general); sigue igual (fuera de alcance).
+- **Capacidad:** notas en los docstrings de las tres funciones, en la guía de índices de capacidad y en el README (es/en). El aviso de variación cero de `capability_analysis` ya salía dos veces antes de este cambio (`_indices` se llama para la sigma dentro y la general); sigue igual (fuera de alcance).
+- **Cobertura de los intervalos bootstrap con datos muy asimétricos** (guía de datos asimétricos y README es/en): con datos exponenciales, los intervalos BCa de Pp y Ppk cubren ≈ 80 % y 78 % con n = 30, ≈ 85 % y 83 % con n = 60 y ≈ 90 % con n = 200 (el clásico, ≈ 70–83 %); con n = 30 el BCa de Ppk no mejora al clásico. No llegan al 95 % con pocas observaciones. (La tercera auditoría daba 0,90 para n = 30 y la media; medido, la media cubre 0,928 y el 0,90 aparece en Pp/Ppk con n = 200.)
+- **Falsas alarmas de la Fase II con pocos puntos en la Fase I** (inicio rápido y README es/en): I-MR, prueba 1, datos normales: 1,27 % con 25 puntos, 0,71 % con 50, 0,51 % con 100 y 0,36 % con 300 (nominal 0,27 %). (La auditoría daba 0,0039 con 100; medido, 0,0051 con `phase_one` y 0,0041 sin excluir puntos.)
+- **Salto de la EV del Gage R&R Xbar-R entre 15 y 16 combinaciones parte×operador:** la 0.16.2 decía «~0,9 %». Medido, el salto de `K1` (`d2*` con 15 combinaciones frente a `d2` con 16) es **1,9 % con 2 ensayos**, 0,9 % con 3, 0,6 % con 4 y 0,5 % con 5. El comportamiento no cambia: solo las cifras documentadas; la persona responsable mantuvo la regla (`d2` con más de 15 combinaciones) con la cifra corregida.
+- **Curva OC por atributos:** `pa`, `alpha`, `ltpd`, AOQ y los planes de Dodge-Romig usan la distribución **binomial** (curva tipo B), no la hipergeométrica de un lote finito aislado (tipo A), que da una `Pa` algo menor (`N = 1000`, `n = 132`, `c = 3` y 5 % defectuosos: 0,0992 frente a 0,0838). Estaba descrito como «exacta»; se aclara el modelo (segunda auditoría).
 
-## [Sin publicar] - Cobertura de los intervalos bootstrap y falsas alarmas en la Fase II
+### CI
+- `tests.yml` fija `ubuntu-24.04` en los jobs con Python 3.9 (`test` y `versiones-minimas`): `ubuntu-latest` pasó a Ubuntu 26.04, que no trae Python 3.9.
+- `scripts/i18n_check.py` compara el contenido de los mensajes del `.mo` (textos y traducciones) y no sus bytes: la cabecera lleva `Generated-By: Babel X.Y.Z` y la comprobación fallaba cada vez que cambiaba la versión de Babel instalada. Con tests (`tests/test_i18n_check_mo.py`).
 
-Solo documentación y un script de medición; no cambia resultados. Surgió de la tercera auditoría (sobre la 0.16.2); las dos cifras de la auditoría se midieron de nuevo y salieron distintas (ver abajo).
-
-### Documentación
-- **Guía de datos asimétricos y README (es/en):** con datos exponenciales, los intervalos BCa de Pp y Ppk cubren ≈ 80 % y 78 % con n = 30, ≈ 85 % y 83 % con n = 60 y ≈ 90 % con n = 200 (el clásico, ≈ 70–83 %); con n = 30 el BCa de Ppk no mejora al clásico. No llegan al 95 % con pocas observaciones. (La auditoría daba 0,90 para n = 30 y la media; medido, la media cubre 0,928 y el 0,90 aparece en Pp/Ppk con n = 200.)
-- **Inicio rápido y README (es/en), Fase I y Fase II:** con pocos puntos en la Fase I, la Fase II da más falsas alarmas que el 0,27 % nominal (I-MR, prueba 1, datos normales): 1,27 % con 25 puntos, 0,71 % con 50, 0,51 % con 100 y 0,36 % con 300. (La auditoría daba 0,0039 con 100; medido, 0,0051 con `phase_one` y 0,0041 sin excluir puntos.)
-- Nuevo `scripts/medir_cobertura.py` (`bootstrap` y `fase2`) para repetir estas mediciones.
-
-## [Sin publicar] - Corrección de una cifra de la EV del Gage R&R Xbar-R
-
-Solo documentación; no cambia resultados.
-
-### Documentación
-- **Salto de la EV del Gage R&R Xbar-R entre 15 y 16 combinaciones parte×operador:** la 0.16.2 (README, docstring, especificación 019 y este CHANGELOG) decía «~0,9 %». Medido, el salto de `K1` (`d2*` con 15 combinaciones frente a `d2` con 16) es **1,9 % con 2 ensayos**, 0,9 % con 3, 0,6 % con 4 y 0,5 % con 5. El comportamiento no cambia: solo las cifras documentadas. La persona responsable mantuvo la regla (`d2` con más de 15 combinaciones) con la cifra corregida. La corrección surgió de la tercera auditoría (sobre la 0.16.2).
-
-## [Sin publicar] - Documentación de la curva OC por atributos
-
-Solo documentación (docstrings, guía de muestreo y README en español e inglés); no cambia resultados.
-
-### Documentación
-- La curva OC por atributos (`pa`, `alpha`, `ltpd`, AOQ) y los planes de Dodge-Romig usan la distribución **binomial** (curva tipo B), no la hipergeométrica de un lote finito aislado (tipo A), que da una `Pa` algo menor (`N = 1000`, `n = 132`, `c = 3` y 5 % defectuosos: 0,0992 frente a 0,0838). Estaba descrito como «exacta»; se aclara el modelo. Surgió de la segunda auditoría (sobre la 0.16.1).
+### Pendiente de verificar
+- El CI de GitHub no se ejecutó entre el 2 de diciembre a las 04:36 y esta versión: los cambios de esta versión se verificaron en local (`make check`), pero no en Python 3.9 ni con las versiones mínimas.
 
 ## [0.16.2] - 2026-10-22 - Kappa unilateral e indefinido con una categoría; EV del Gage R&R Xbar-R con d2
 
