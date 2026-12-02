@@ -15,8 +15,10 @@ Definiciones (como en Minitab):
 from __future__ import annotations
 
 import math
+import sys
 import warnings
 from dataclasses import dataclass, field
+from types import FrameType
 
 import numpy as np
 import pandas as pd
@@ -62,6 +64,27 @@ def _cpm(lsl: float, usl: float, target: float, s_target: float) -> float:
     if math.isclose(target, (lsl + usl) / 2):
         return (usl - lsl) / (6 * s_target)
     return min(target - lsl, usl - target) / (3 * s_target)
+
+
+_N_MINIMO = 30   # con menos observaciones los índices son muy imprecisos (spec 020)
+
+
+def _avisar_n_pequeno(n: int, lsl, usl) -> None:
+    """Avisa de que con pocas observaciones los índices de capacidad son muy imprecisos (no cambia ningún valor).
+
+    Solo si hay algún límite de especificación (sin él los índices son NaN). El aviso apunta al código del usuario aunque la
+    llamada pase por otra función de pccpy (``capability_boxcox``, ``capability_sixpack``…).
+    """
+    if n >= _N_MINIMO or (lsl is None and usl is None):
+        return
+    marco: FrameType | None = sys._getframe(1)
+    nivel = 2
+    while marco is not None and (marco.f_globals.get("__name__", "") == "pccpy" or marco.f_globals.get("__name__", "").startswith("pccpy.")):
+        marco, nivel = marco.f_back, nivel + 1
+    warnings.warn(
+        tr("Con n = {n} observaciones los índices de capacidad son muy imprecisos (se recomiendan al menos {minimo}); "
+           "interprete Cp, Cpk, Pp y Ppk, y sus intervalos, con cautela.").format(n=n, minimo=_N_MINIMO),
+        UserWarning, stacklevel=nivel)
 
 
 def _indices(mean: float, sigma: float, lsl, usl) -> tuple[float, float, float, float]:
@@ -376,6 +399,7 @@ def capability_analysis(
         method = "especificada"
     if x.size < 2:
         raise ValueError(tr("Se necesitan al menos 2 observaciones."))
+    _avisar_n_pequeno(int(np.isfinite(x).sum()), lsl, usl)
 
     transformacion = None
     if transform is not None:
@@ -493,6 +517,7 @@ def capability_analysis_summary(
         raise ValueError(tr("'n' debe ser ≥ 2."))
     if not 0 < ci_level < 1:
         raise ValueError(tr("'ci_level' debe estar entre 0 y 1."))
+    _avisar_n_pequeno(int(n), lsl, usl)
 
     sw = float(std_within) if std_within is not None else float(std_overall)
     so = float(std_overall)
@@ -790,6 +815,7 @@ def capability_nonnormal(
         raise ValueError(tr("Se necesitan al menos 3 observaciones."))
     if positive and x.min() <= 0:
         raise ValueError(tr("La distribución {key} requiere datos estrictamente positivos.").format(key=key))
+    _avisar_n_pequeno(int(x.size), lsl, usl)
 
     params = dist.fit(x, **fit_kw)
     frozen = dist(*params)

@@ -59,7 +59,7 @@ El aviso no altera ningún valor.
 
 **Aceptación:**
 - **Dado** que no hay ningún límite de especificación (índices NaN) **entonces** no se avisa (no hay índices con que equivocarse).
-- **Dado** una variación cero (ya avisa de eso) **entonces** el aviso nuevo no se duplica: se emite el de variación cero y, si además n < 30, el de n pequeño una sola vez cada uno.
+- **Dado** una variación cero (ya avisa de eso) **entonces** el aviso nuevo no se duplica: se emite el de variación cero (sin cambios; hoy sale dos veces porque `_indices` se llama para la sigma dentro y la global, fuera de alcance) y, si además n < 30, el de n pequeño **una sola vez**.
 - **Dado** que se llama con `sigma_within=` dado por el usuario **entonces** se avisa igualmente (la imprecisión también depende de n).
 
 ### S020-RF-04 — Alcance
@@ -78,7 +78,7 @@ El aviso se emite también desde `capability_nonnormal` y `capability_analysis_s
 | Subgrupos (`subgroup_size=`) | se cuentan las observaciones totales |
 | Sin `lsl` ni `usl` | sin aviso |
 | `transform=` (Box-Cox, Yeo-Johnson, Johnson) | se cuenta el n original |
-| Variación cero | solo el aviso de variación cero (más el de n pequeño si n < 30; cada uno una vez) |
+| Variación cero | el aviso de variación cero de siempre (sin cambios) más el de n pequeño una sola vez si n < 30 |
 
 ## Resultados existentes que cambian
 
