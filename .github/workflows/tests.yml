@@ -7,7 +7,8 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # ubuntu-24.04 fijado: ubuntu-latest pasó a 26.04, que no trae Python 3.9 (actions/setup-python)
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -26,7 +27,7 @@ jobs:
 
   versiones-minimas:
     # las versiones mínimas que declara pyproject.toml (numpy 1.22, scipy 1.9, pandas 1.4, matplotlib 3.5) en Python 3.9
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # fijado por Python 3.9 (ver el job test)
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
