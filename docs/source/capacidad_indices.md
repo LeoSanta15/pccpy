@@ -104,6 +104,14 @@ print(f"Ppk = {res.ppk:.3f}")
 print(f"PPM total = {res.ppm_overall[2]:.0f}")
 ```
 
+```{warning}
+Con **menos de 30 observaciones** (y algún límite de especificación) `capability_analysis` y las demás funciones de capacidad
+avisan con un `UserWarning`: los índices se calculan igual, pero son **muy imprecisos**. El intervalo de confianza de Ppk es
+correcto (cubre el 95 %), pero ancho: con datos normales mide, en mediana, 0,98 veces el propio índice con n = 10, 0,55 con
+n = 30, 0,30 con n = 100 y 0,21 con n = 200 (simulación, 1 000 repeticiones). Con pocos datos, mira el intervalo y no solo el
+valor puntual. Se silencia con `warnings.filterwarnings("ignore", message=".*imprecis")` (vale en español y en inglés).
+```
+
 ---
 
 ## ¿Cuándo uso Cp/Cpk y cuándo Pp/Ppk?

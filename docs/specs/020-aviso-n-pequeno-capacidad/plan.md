@@ -10,7 +10,7 @@
 | 01 | `capability.py` | Función privada `_avisar_n_pequeno(n, hay_limites, stacklevel)` que emite el `UserWarning` con `tr("…").format(n=…, minimo=…)` si `n < _N_MINIMO` (30, constante del módulo) y hay algún límite |
 | 02 | `capability.py` | Se llama una vez desde `capability_analysis` tras contar las observaciones finitas; los cálculos no se tocan |
 | 03 | `capability.py` | Sin límites no avisa; con `sigma_within=` sí; el aviso de variación cero queda como está |
-| 04 | `capability.py` | La misma llamada en `capability_boxcox` y `capability_nonnormal` (decidido: las tres funciones) |
+| 04 | `capability.py` | La misma llamada en `capability_nonnormal` y en `capability_analysis_summary` (con su `n`); `capability_boxcox` y `capability_sixpack` ya llaman a `capability_analysis` y no avisan dos veces |
 
 ## Decisiones
 
@@ -23,8 +23,8 @@
 ## Validación independiente
 
 Test con simulación: el aviso aparece con n = 2, 5, 10 y 29 y no con 30, 100 y 200 (conteo directo de las observaciones finitas); los índices con y sin aviso coinciden (malla de n). Comprobación en
-`run_validation()` (`capacidad-n-pequeno`): el ancho relativo del IC de Ppk medido por simulación (datos normales, 1 000 repeticiones con semilla fija) en n = 10 y n = 30 coincide con los
-valores de la especificación (0,98 y 0,55) dentro de la tolerancia del error de simulación, que respalda el texto del aviso.
+`run_validation()` (`capacidad-n-pequeno`): el aviso sale si y solo si n < 30 (conteo directo, n = 2, 10, 29, 30 y 100) y el ancho relativo del IC de Ppk de la
+biblioteca coincide con la fórmula de Bissell escrita aparte en la comprobación (n = 10, 30 y 100). (Se descartó comparar el ancho con los valores medidos por simulación con la propia biblioteca: sería circular.)
 
 ## Riesgos
 

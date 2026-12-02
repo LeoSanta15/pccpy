@@ -1411,6 +1411,31 @@ def _k1_xbar_r():
     return np.array(esperado, dtype=float), np.array(obtenido, dtype=float)
 
 
+@_comprobacion("capacidad-n-pequeno", N_("Capacidad con pocas observaciones: aviso si y solo si n < 30 y ancho del intervalo de Ppk contra la fórmula de Bissell"),
+               "Conteo directo de las observaciones (n < 30 avisa, n ≥ 30 no) y la fórmula de Bissell Ppk ± z·√(1/(9n) + Ppk²/(2(n − 1))) escrita aparte "
+               "(Montgomery, Introduction to SQC); el umbral de 30 es una convención práctica, no de una norma; especificación 020", 1e-9, relative=True)
+def _capacidad_n_pequeno():
+    from scipy import stats
+
+    from . import capability_analysis
+
+    esperado, obtenido = [], []
+    for n in (2, 10, 29, 30, 100):
+        x = np.random.default_rng(40 + n).normal(10, 1, n)
+        with warnings.catch_warnings(record=True) as avisos:
+            warnings.simplefilter("always")
+            c = capability_analysis(x, lsl=6.0, usl=14.0)
+        esperado.append(1.0 if n < 30 else 0.0)
+        obtenido.append(float(sum("imprecis" in str(a.message) for a in avisos)))
+        if n >= 10:
+            z = stats.norm.ppf(0.975)
+            ppk = min(14.0 - x.mean(), x.mean() - 6.0) / (3 * x.std(ddof=1))
+            medio = z * math.sqrt(1.0 / (9 * n) + ppk**2 / (2 * (n - 1)))
+            esperado.append(2 * medio / ppk)                                   # ancho relativo del intervalo
+            obtenido.append((c.ppk_ci[1] - c.ppk_ci[0]) / c.ppk)
+    return np.array(esperado, dtype=float), np.array(obtenido, dtype=float)
+
+
 def run_validation(ids=None) -> ValidationReport:
     """Ejecuta las comprobaciones de validación y devuelve el informe.
 

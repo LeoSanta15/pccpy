@@ -1,6 +1,6 @@
 # 020 — Aviso de pocas observaciones en el análisis de capacidad
 
-- **Estado:** borrador
+- **Estado:** implementada
 - **Identificador:** S020
 - **Responsable de aprobarla:** LeoSanta15
 - **Versión objetivo:** 0.16.3 (no cambia ningún número; añade un `UserWarning`; se publica como parche por decisión de la persona responsable, como la 0.16.1 y la 0.16.2; la recomendación era 0.17.0)
@@ -59,14 +59,14 @@ El aviso no altera ningún valor.
 
 **Aceptación:**
 - **Dado** que no hay ningún límite de especificación (índices NaN) **entonces** no se avisa (no hay índices con que equivocarse).
-- **Dado** una variación cero (ya avisa de eso) **entonces** el aviso nuevo no se duplica: se emite el de variación cero y, si además n < 30, el de n pequeño una sola vez cada uno.
+- **Dado** una variación cero (ya avisa de eso) **entonces** el aviso nuevo no se duplica: se emite el de variación cero (sin cambios; hoy sale dos veces porque `_indices` se llama para la sigma dentro y la global, fuera de alcance) y, si además n < 30, el de n pequeño **una sola vez**.
 - **Dado** que se llama con `sigma_within=` dado por el usuario **entonces** se avisa igualmente (la imprecisión también depende de n).
 
 ### S020-RF-04 — Alcance
 
-El aviso se emite también desde `capability_boxcox` y `capability_nonnormal` con el mismo criterio (pregunta 2: decidido), y `sixpack` y `capability_analysis_summary` lo heredan de `capability_analysis`.
+El aviso se emite también desde `capability_nonnormal` y `capability_analysis_summary` con el mismo criterio (pregunta 2: decidido); `capability_boxcox` y `capability_sixpack` lo heredan porque llaman a `capability_analysis`. Cada función avisa **una sola vez** por llamada. (Corregido al preparar la Fase 0: la propuesta decía que `capability_analysis_summary` lo heredaba, pero recibe estadísticos y no llama a `capability_analysis`; lleva su propia llamada.)
 
-**Aceptación:** una llamada con n = 20 a cada función emite el aviso exactamente una vez.
+**Aceptación:** una llamada con n = 20 a `capability_boxcox`, `capability_nonnormal`, `capability_sixpack` y `capability_analysis_summary` emite el aviso exactamente una vez (con `n=20` en el resumen).
 
 ## Casos borde
 
@@ -78,7 +78,7 @@ El aviso se emite también desde `capability_boxcox` y `capability_nonnormal` co
 | Subgrupos (`subgroup_size=`) | se cuentan las observaciones totales |
 | Sin `lsl` ni `usl` | sin aviso |
 | `transform=` (Box-Cox, Yeo-Johnson, Johnson) | se cuenta el n original |
-| Variación cero | solo el aviso de variación cero (más el de n pequeño si n < 30; cada uno una vez) |
+| Variación cero | el aviso de variación cero de siempre (sin cambios) más el de n pequeño una sola vez si n < 30 |
 
 ## Resultados existentes que cambian
 
@@ -96,6 +96,6 @@ propia biblioteca que usan muestras pequeñas (se revisan en la Fase 1: ejemplos
 Ninguna. Decididas por la persona responsable (con las recomendaciones de la propuesta):
 
 1. **Umbral:** 30 observaciones válidas. Alternativas descartadas: 25 (más permisivo), 50 y 100 (la recomendación habitual para estimar capacidad; avisaría casi siempre).
-2. **Alcance:** `capability_analysis`, `capability_boxcox` y `capability_nonnormal`; `sixpack` y `capability_analysis_summary` lo heredan. Alternativa descartada: solo `capability_analysis`.
+2. **Alcance:** todas las entradas de capacidad: `capability_analysis`, `capability_boxcox`, `capability_nonnormal`, `capability_sixpack` y `capability_analysis_summary` (las dos primeras de esa lista que llaman a `capability_analysis` lo heredan; `capability_nonnormal` y `capability_analysis_summary` llevan su propia llamada). Alternativa descartada: solo `capability_analysis`.
 3. **Mensaje:** el n, el umbral y una frase sobre la imprecisión; sin calcular el ancho del intervalo de Ppk. Alternativa descartada: incluir el ancho relativo (exige calcularlo siempre y duplica lo que ya muestra el intervalo).
 4. **Versión:** 0.16.3 (parche), por decisión de la persona responsable, aunque añade un aviso visible; la recomendación era la versión menor 0.17.0 (regla de `CLAUDE.md`). Se avisa igualmente en el CHANGELOG. Alternativa descartada: 0.17.0.
