@@ -20,7 +20,7 @@ deben fallar por el motivo esperado.
 
 ## Fase 2 — Verificación y cierre
 
-- [ ] Comprobación `capacidad-n-pequeno` en `run_validation()` (S020-RF-01).
-- [ ] Documentación, README (es/en), traducciones y CHANGELOG.
-- [ ] `make check` en verde.
-- [ ] Estado de la especificación → `implementada`.
+- [x] Comprobación `capacidad-n-pequeno` en `run_validation()` (S020-RF-01).
+- [x] Documentación, README (es/en), traducciones y CHANGELOG.
+- [x] `make check` en verde.
+- [x] Estado de la especificación → `implementada`.

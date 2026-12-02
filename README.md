@@ -1180,6 +1180,10 @@ res.plot()       # histograma con curvas dentro / general y especificaciones
 Si el proceso está en control, Cpk ≈ Ppk. Una diferencia grande indica inestabilidad
 o variación entre subgrupos.
 
+> Con **menos de 30 observaciones** avisa con un `UserWarning` (también `capability_boxcox`, `capability_nonnormal`,
+> `capability_sixpack` y `capability_analysis_summary`): los índices se calculan igual, pero son muy imprecisos. El intervalo de
+> Ppk es correcto pero ancho: con datos normales mide, en mediana, 0,98 veces el propio índice con n = 10 y 0,55 con n = 30.
+
 ![Histograma de capacidad normal](https://raw.githubusercontent.com/LeoSanta15/pccpy/main/docs/imagenes/es/capability.png)
 
 ---

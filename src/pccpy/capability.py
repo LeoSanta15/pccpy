@@ -370,6 +370,12 @@ def capability_analysis(
         normales). Los índices se calculan en la escala transformada; los límites, el objetivo y el PPM observado se
         informan en unidades originales. ``sigma_within`` no se puede combinar con ``transform`` (está en la escala
         original). Ver :mod:`pccpy.transforms`.
+
+    Notes
+    -----
+    Con menos de 30 observaciones (finitas) y algún límite de especificación avisa con un ``UserWarning``: los índices
+    se calculan igual, pero son muy imprecisos (con datos normales el intervalo de confianza de Ppk mide, en mediana,
+    0,98 veces el propio índice con n = 10, 0,55 con n = 30 y 0,21 con n = 200). Se silencia con ``warnings.filterwarnings``.
     """
     _check_specs(lsl, usl)
     if not 0 < ci_level < 1:
@@ -502,6 +508,12 @@ def capability_analysis_summary(
     Returns
     -------
     CapabilityResult
+
+    Notes
+    -----
+    Con menos de 30 observaciones (finitas) y algún límite de especificación avisa con un ``UserWarning``: los índices
+    se calculan igual, pero son muy imprecisos (con datos normales el intervalo de confianza de Ppk mide, en mediana,
+    0,98 veces el propio índice con n = 10, 0,55 con n = 30 y 0,21 con n = 200). Se silencia con ``warnings.filterwarnings``.
 
     Examples
     --------
@@ -798,6 +810,12 @@ def capability_nonnormal(
     incertidumbre del ajuste. Es más lento que con datos normales (un ajuste por remuestreo): por eso ``n_boot``
     es 1000 y el método ``'percentile'`` por defecto (``'bca'`` hace además un ajuste por observación). Con
     ``ci_method='none'`` (por defecto) no se calcula ningún intervalo.
+
+    Notes
+    -----
+    Con menos de 30 observaciones (finitas) y algún límite de especificación avisa con un ``UserWarning``: los índices
+    se calculan igual, pero son muy imprecisos (con datos normales el intervalo de confianza de Ppk mide, en mediana,
+    0,98 veces el propio índice con n = 10, 0,55 con n = 30 y 0,21 con n = 200). Se silencia con ``warnings.filterwarnings``.
     """
     _check_specs(lsl, usl)
     if ci_method not in ("none", "bootstrap"):

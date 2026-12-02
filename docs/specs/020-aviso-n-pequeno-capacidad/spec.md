@@ -1,6 +1,6 @@
 # 020 — Aviso de pocas observaciones en el análisis de capacidad
 
-- **Estado:** aprobada
+- **Estado:** implementada
 - **Identificador:** S020
 - **Responsable de aprobarla:** LeoSanta15
 - **Versión objetivo:** 0.16.3 (no cambia ningún número; añade un `UserWarning`; se publica como parche por decisión de la persona responsable, como la 0.16.1 y la 0.16.2; la recomendación era 0.17.0)

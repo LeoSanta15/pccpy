@@ -23,8 +23,8 @@
 ## Validación independiente
 
 Test con simulación: el aviso aparece con n = 2, 5, 10 y 29 y no con 30, 100 y 200 (conteo directo de las observaciones finitas); los índices con y sin aviso coinciden (malla de n). Comprobación en
-`run_validation()` (`capacidad-n-pequeno`): el ancho relativo del IC de Ppk medido por simulación (datos normales, 1 000 repeticiones con semilla fija) en n = 10 y n = 30 coincide con los
-valores de la especificación (0,98 y 0,55) dentro de la tolerancia del error de simulación, que respalda el texto del aviso.
+`run_validation()` (`capacidad-n-pequeno`): el aviso sale si y solo si n < 30 (conteo directo, n = 2, 10, 29, 30 y 100) y el ancho relativo del IC de Ppk de la
+biblioteca coincide con la fórmula de Bissell escrita aparte en la comprobación (n = 10, 30 y 100). (Se descartó comparar el ancho con los valores medidos por simulación con la propia biblioteca: sería circular.)
 
 ## Riesgos
 
