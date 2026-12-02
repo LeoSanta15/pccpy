@@ -5,10 +5,10 @@ deben fallar por el motivo esperado.
 
 ## Fase 0 — Tests que fallan
 
-- [ ] Test de S020-RF-01: aviso con n = 2, 5, 10 y 29; ninguno con 30, 100 y 200; mensaje con n y umbral (falla hoy: no hay aviso).
-- [ ] Test de S020-RF-02: los índices con n = 2, 5, 10, 29, 30 y 100 coinciden con los de hoy (valores fijados a mano o por cálculo aparte); con `simplefilter("ignore")` no se emite nada (pasa antes del código).
-- [ ] Test de S020-RF-03: sin límites no avisa; con `sigma_within=` sí; variación cero no duplica avisos.
-- [ ] Test de S020-RF-04: `capability_boxcox` y `capability_nonnormal` avisan una vez con n = 20; `sixpack` y `capability_analysis_summary` heredan el aviso.
+- [x] Test de S020-RF-01: aviso con n = 2, 5, 10 y 29; ninguno con 30, 100 y 200; mensaje con n y umbral (falla hoy: no hay aviso).
+- [x] Test de S020-RF-02: los índices con n = 2, 5, 10, 29, 30 y 100 coinciden con los de hoy (valores fijados a mano o por cálculo aparte); con `simplefilter("ignore")` no se emite nada (pasa antes del código).
+- [x] Test de S020-RF-03: sin límites no avisa; con `sigma_within=` sí; variación cero no duplica avisos.
+- [x] Test de S020-RF-04: `capability_boxcox`, `capability_nonnormal`, `capability_sixpack` y `capability_analysis_summary` avisan una sola vez con n = 20.
 
 ## Fase 1 — Implementación
 

@@ -10,7 +10,7 @@
 | 01 | `capability.py` | Función privada `_avisar_n_pequeno(n, hay_limites, stacklevel)` que emite el `UserWarning` con `tr("…").format(n=…, minimo=…)` si `n < _N_MINIMO` (30, constante del módulo) y hay algún límite |
 | 02 | `capability.py` | Se llama una vez desde `capability_analysis` tras contar las observaciones finitas; los cálculos no se tocan |
 | 03 | `capability.py` | Sin límites no avisa; con `sigma_within=` sí; el aviso de variación cero queda como está |
-| 04 | `capability.py` | La misma llamada en `capability_boxcox` y `capability_nonnormal` (decidido: las tres funciones) |
+| 04 | `capability.py` | La misma llamada en `capability_nonnormal` y en `capability_analysis_summary` (con su `n`); `capability_boxcox` y `capability_sixpack` ya llaman a `capability_analysis` y no avisan dos veces |
 
 ## Decisiones
 
