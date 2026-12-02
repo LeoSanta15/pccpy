@@ -39,10 +39,10 @@ Lo señaló la tercera auditoría (sobre la 0.16.2): «con n = 2, `capability_an
 
 ### S020-RF-01 — Aviso con pocas observaciones
 
-`capability_analysis` emite un `UserWarning` en español cuando el número de observaciones válidas (finitas, tras excluir NaN e inf) es menor que el umbral (pregunta 1: 30) **y** se calculan índices (hay al menos un límite de especificación).
+`capability_analysis` emite un `UserWarning` en español cuando el número de observaciones válidas (finitas, tras excluir NaN e inf) es menor que el umbral (30; pregunta 1) **y** se calculan índices (hay al menos un límite de especificación).
 
 **Aceptación:**
-- **Dado** 29 observaciones normales con `lsl=` y `usl=` **entonces** un `UserWarning` que menciona `n = 29`, el umbral y que los índices son imprecisos (y cuánto mide el intervalo de Ppk respecto del índice con ese n, si se decide; ver pregunta 3).
+- **Dado** 29 observaciones normales con `lsl=` y `usl=` **entonces** un `UserWarning` que menciona `n = 29`, el umbral (30) y que los índices son imprecisos (sin calcular el ancho del intervalo de Ppk; pregunta 3).
 - **Dado** 30 observaciones **entonces** ningún aviso de este tipo.
 - **Dado** n = 2 **entonces** el aviso aparece (antes no había ninguno) y los índices no cambian.
 - **Referencia independiente:** la simulación de arriba (el ancho relativo del intervalo ≈ 0,55 a n = 30 y ≈ 0,98 a n = 10) y el conteo directo de observaciones finitas.
@@ -64,7 +64,7 @@ El aviso no altera ningún valor.
 
 ### S020-RF-04 — Alcance
 
-El aviso se emite también desde `capability_boxcox` y `capability_nonnormal` con el mismo criterio (pregunta 2), y `sixpack` y `capability_analysis_summary` lo heredan de `capability_analysis`.
+El aviso se emite también desde `capability_boxcox` y `capability_nonnormal` con el mismo criterio (pregunta 2: decidido), y `sixpack` y `capability_analysis_summary` lo heredan de `capability_analysis`.
 
 **Aceptación:** una llamada con n = 20 a cada función emite el aviso exactamente una vez.
 
@@ -75,7 +75,7 @@ El aviso se emite también desde `capability_boxcox` y `capability_nonnormal` co
 | n = 2 | aviso; los índices son los de hoy |
 | n = 29 / 30 | aviso / sin aviso |
 | Datos con NaN o inf | se cuentan solo las observaciones finitas |
-| Subgrupos (`subgroup_size=`) | se cuentan las observaciones totales (pregunta 3) |
+| Subgrupos (`subgroup_size=`) | se cuentan las observaciones totales |
 | Sin `lsl` ni `usl` | sin aviso |
 | `transform=` (Box-Cox, Yeo-Johnson, Johnson) | se cuenta el n original |
 | Variación cero | solo el aviso de variación cero (más el de n pequeño si n < 30; cada uno una vez) |
@@ -93,7 +93,9 @@ propia biblioteca que usan muestras pequeñas (se revisan en la Fase 1: ejemplos
 
 ## Preguntas abiertas
 
-1. [NECESITA ACLARACIÓN: ¿Qué umbral de observaciones? **Recomendación:** 30 (con él el intervalo de Ppk mide algo más de la mitad del índice; por debajo de 20 mide más del 67 %). Alternativas: 25 (más permisivo), 50 (el intervalo mide ≈ 0,42 del índice) y 100 (la recomendación habitual para estimar capacidad; avisaría casi siempre).]
-2. [NECESITA ACLARACIÓN: ¿El aviso también en `capability_boxcox` y `capability_nonnormal`, o solo en `capability_analysis`? **Recomendación:** en las tres, porque la imprecisión es la misma y el aviso es un mensaje corto; `sixpack` y `capability_analysis_summary` lo heredan.]
-3. [NECESITA ACLARACIÓN: ¿El mensaje incluye el ancho relativo del intervalo de Ppk (por ejemplo «el intervalo de Ppk mide ≈ 0,98 veces el propio índice»), o solo el n y el umbral? **Recomendación:** solo el n y el umbral más una frase sobre la imprecisión; incluir el ancho exige calcularlo siempre y duplica lo que ya muestra el intervalo.]
-4. **Versión (decidida):** 0.16.3 (parche), por decisión de la persona responsable, aunque añade un aviso visible; la recomendación era la versión menor 0.17.0 (regla de `CLAUDE.md`). Se avisa igualmente en el CHANGELOG. Alternativa descartada: 0.17.0.
+Ninguna. Decididas por la persona responsable (con las recomendaciones de la propuesta):
+
+1. **Umbral:** 30 observaciones válidas. Alternativas descartadas: 25 (más permisivo), 50 y 100 (la recomendación habitual para estimar capacidad; avisaría casi siempre).
+2. **Alcance:** `capability_analysis`, `capability_boxcox` y `capability_nonnormal`; `sixpack` y `capability_analysis_summary` lo heredan. Alternativa descartada: solo `capability_analysis`.
+3. **Mensaje:** el n, el umbral y una frase sobre la imprecisión; sin calcular el ancho del intervalo de Ppk. Alternativa descartada: incluir el ancho relativo (exige calcularlo siempre y duplica lo que ya muestra el intervalo).
+4. **Versión:** 0.16.3 (parche), por decisión de la persona responsable, aunque añade un aviso visible; la recomendación era la versión menor 0.17.0 (regla de `CLAUDE.md`). Se avisa igualmente en el CHANGELOG. Alternativa descartada: 0.17.0.

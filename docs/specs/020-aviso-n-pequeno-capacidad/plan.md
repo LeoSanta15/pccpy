@@ -10,7 +10,7 @@
 | 01 | `capability.py` | Función privada `_avisar_n_pequeno(n, hay_limites, stacklevel)` que emite el `UserWarning` con `tr("…").format(n=…, minimo=…)` si `n < _N_MINIMO` (30, constante del módulo) y hay algún límite |
 | 02 | `capability.py` | Se llama una vez desde `capability_analysis` tras contar las observaciones finitas; los cálculos no se tocan |
 | 03 | `capability.py` | Sin límites no avisa; con `sigma_within=` sí; el aviso de variación cero queda como está |
-| 04 | `capability.py` | La misma llamada en `capability_boxcox` y `capability_nonnormal` (según la pregunta 2) |
+| 04 | `capability.py` | La misma llamada en `capability_boxcox` y `capability_nonnormal` (decidido: las tres funciones) |
 
 ## Decisiones
 
@@ -30,7 +30,7 @@ valores de la especificación (0,98 y 0,55) dentro de la tolerancia del error de
 
 - **Ruido en la propia biblioteca:** tests, ejemplos y documentación que usan muestras pequeñas emitirían el aviso; se revisan en la Fase 1 y, si es una prueba de n pequeño deliberada, se silencia en ese test.
 - **Quien trabaja con `warnings.simplefilter("error")`** recibe una excepción nueva con n < 30: se avisa en «Resultados existentes que cambian» del CHANGELOG.
-- **Un umbral discutible:** la pregunta 1 lo deja a decisión de la persona responsable y la especificación declara que es una convención.
+- **Un umbral discutible:** el umbral de 30 lo decidió la persona responsable y la especificación declara que es una convención.
 
 ## Documentación y traducciones
 
